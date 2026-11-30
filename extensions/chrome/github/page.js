@@ -1,0 +1,2 @@
+// Only enable selection on repository source and pull-request pages.
+export function pageInfo(url=location.href){const u=new URL(url);if(u.origin!=="https://github.com")return null;const p=u.pathname.split("/").filter(Boolean);if(p.length<4)return null;const [owner,repo,kind]=p;if(kind==="blob")return {owner,repo,kind:"source",path:p.slice(4).join("/")};if(kind==="pull"&&/^\d+$/.test(p[3])&&p[4]==="files")return {owner,repo,kind:"diff",path:"",pr:p[3]};return null;}
