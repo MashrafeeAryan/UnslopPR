@@ -1,0 +1,84 @@
+{
+  "name": "unslop-pr",
+  "displayName": "UnslopPR",
+  "description": "Understand what you ship.",
+  "version": "0.1.0",
+  "publisher": "unsloppr",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Education",
+    "Other"
+  ],
+  "main": "./extension.cjs",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "unslop.explain",
+        "title": "Unslop: Explain Selection"
+      },
+      {
+        "command": "unslop.pair",
+        "title": "Unslop: Pair Local Bridge"
+      },
+      {
+        "command": "unslop.answer",
+        "title": "Unslop: See Answer"
+      },
+      {
+        "command": "unslop.disconnect",
+        "title": "Unslop: Disconnect"
+      }
+    ],
+    "configuration": {
+      "title": "Unslop",
+      "properties": {
+        "unslop.port": {
+          "type": "number",
+          "default": 43127,
+          "minimum": 1024,
+          "maximum": 65535,
+          "description": "Local bridge port."
+        },
+        "unslop.hover": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show an explain action on code hover."
+        },
+        "unslop.contextLines": {
+          "type": "number",
+          "default": 30,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Surrounding lines sent to the assistant."
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "unslop.explain",
+          "when": "editorHasSelection",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "unslop.explain",
+        "key": "ctrl+alt+u",
+        "mac": "cmd+alt+u",
+        "when": "editorTextFocus"
+      }
+    ]
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MashrafeeAryan/UnslopPR"
+  }
+}
