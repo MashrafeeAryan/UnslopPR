@@ -7,10 +7,9 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "node --test tests/*.test.js",
     "bridge": "node bridge/cli.js",
     "build": "node scripts/build.js",
-    "lint": "node scripts/check.js"
+    "package:vscode": "node scripts/package-vscode.js"
   },
   "license": "MIT"
 }
